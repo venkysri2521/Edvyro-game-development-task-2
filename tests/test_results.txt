@@ -1,0 +1,173 @@
+Godot Engine v4.2.2.stable.official.15073afe3 - https://godotengine.org
+ 
+========================================
+Bloop's Star Snack — TASK-2 test suite
+========================================
+  ok  boots into START (title screen)
+[1] state machine table
+  ok  boot state is START (got 0, want 0)
+  ok  START + start_game allowed
+  ok  START + pause rejected by can()
+  ok  START + win rejected by can()
+  ok  START->PLAYING via start_game
+  ok  PLAYING->PAUSED via pause
+  ok  PAUSED->PLAYING via resume
+  ok  PLAYING->PAUSED via pause
+  ok  PAUSED->PLAYING via restart
+  ok  PLAYING->WIN via win
+  ok  WIN->PLAYING via restart
+  ok  PLAYING->LOSE via lose
+  ok  LOSE->START via quit_to_title
+  ok  START->PLAYING via start_game
+  ok  PLAYING->PAUSED via pause
+  ok  PAUSED->START via quit_to_title
+  ok  no legal walk produced rejections (got 0, want 0)
+[2] invalid transitions are refused, never crash
+WARNING: StateMachine: rejected 'quit_to_title' in state PLAYING
+     at: push_warning (core/variant/variant_utility.cpp:1111)
+  ok  reject quit_to_title from PLAYING (must pause first)
+  ok  PLAYING->PAUSED via pause (valid)
+WARNING: StateMachine: rejected 'pause' in state PAUSED
+     at: push_warning (core/variant/variant_utility.cpp:1111)
+  ok  reject pause while already PAUSED
+WARNING: StateMachine: rejected 'start_game' in state PAUSED
+     at: push_warning (core/variant/variant_utility.cpp:1111)
+  ok  reject start_game while PAUSED
+WARNING: StateMachine: rejected 'win' in state PAUSED
+     at: push_warning (core/variant/variant_utility.cpp:1111)
+  ok  reject win while PAUSED
+WARNING: StateMachine: rejected 'lose' in state PAUSED
+     at: push_warning (core/variant/variant_utility.cpp:1111)
+  ok  reject lose while PAUSED
+  ok  state unchanged after rejected events (got 2, want 2)
+  ok  every rejection was counted (got 5, want 5)
+  ok  back at START (got 0, want 0)
+WARNING: StateMachine: rejected 'resume' in state START
+     at: push_warning (core/variant/variant_utility.cpp:1111)
+  ok  reject resume from START
+WARNING: StateMachine: rejected 'restart' in state START
+     at: push_warning (core/variant/variant_utility.cpp:1111)
+  ok  reject restart from START
+WARNING: StateMachine: rejected 'bogus_event' in state START
+     at: push_warning (core/variant/variant_utility.cpp:1111)
+  ok  unknown event names are refused
+  ok  counted all rejections (got 8, want 8)
+  ok  valid path still works after many rejections (got 1, want 1)
+[3] rapid input spam (portfolio upgrade)
+  ok  burst 0: state stays valid (1)
+  ok  burst 1: state stays valid (1)
+  ok  burst 2: state stays valid (1)
+  ok  burst 3: state stays valid (1)
+  ok  burst 4: state stays valid (1)
+  ok  burst 5: state stays valid (1)
+  ok  burst 6: state stays valid (1)
+  ok  burst 7: state stays valid (1)
+  ok  burst 8: state stays valid (1)
+  ok  burst 9: state stays valid (1)
+  ok  burst 10: state stays valid (1)
+  ok  burst 11: state stays valid (1)
+  ok  burst 12: state stays valid (1)
+  ok  burst 13: state stays valid (1)
+  ok  burst 14: state stays valid (1)
+  ok  burst 15: state stays valid (1)
+  ok  burst 16: state stays valid (1)
+  ok  burst 17: state stays valid (1)
+  ok  burst 18: state stays valid (1)
+  ok  burst 19: state stays valid (1)
+  ok  burst 20: state stays valid (1)
+  ok  burst 21: state stays valid (1)
+  ok  burst 22: state stays valid (1)
+  ok  burst 23: state stays valid (1)
+  ok  burst 24: state stays valid (1)
+  ok  burst 25: state stays valid (1)
+  ok  burst 26: state stays valid (1)
+  ok  burst 27: state stays valid (1)
+  ok  burst 28: state stays valid (1)
+  ok  burst 29: state stays valid (1)
+  ok  recovered to START after spam (got 0, want 0)
+  ok  game startable after spam (got 1, want 1)
+  ok  rapid pause toggling ends in a valid state
+  ok  paused after toggle storm (got 2, want 2)
+  ok  resumed after toggle storm (got 1, want 1)
+[4] all five states + pause freezes clock & field
+  ok  run is PLAYING (got 1, want 1)
+  ok  run starts at level 1 (got 1, want 1)
+  ok  run starts with 3 lives (got 3, want 3)
+  ok  level 1 clock starts at 60s
+  ok  P pauses into PAUSED (got 2, want 2)
+  ok  SceneTree is paused
+  ok  clock frozen while paused
+  ok  field state consistent while paused
+  ok  Enter resumes into PLAYING (got 1, want 1)
+  ok  SceneTree unpaused
+[5] level progression, quotas, win + time bonus
+  ok  fresh run at level 1 (got 1, want 1)
+  ok  still PLAYING after level 1 quota
+  ok  level-up intermission started
+  ok  score counts stars across levels (got 10, want 10)
+  ok  level 2 begins after intermission (got 2, want 2)
+  ok  per-level counter reset (got 0, want 0)
+  ok  clock reset to level 2 budget
+  ok  level 2 spike count (got 6, want 6)
+  ok  level 3 begins (got 3, want 3)
+  ok  level 3 spike count (got 8, want 8)
+  ok  one star short of winning: still PLAYING
+  ok  score is cumulative stars (got 35, want 35)
+  ok  clearing level 3 => WIN (got 3, want 3)
+  ok  time bonus = seconds left x 1 (got 50, want 50)
+  ok  final score = stars + time bonus (got 86, want 86)
+  ok  best score persisted after win
+[6] lose path + reset/restart behavior (portfolio upgrade)
+  ok  restart from WIN -> PLAYING (got 1, want 1)
+  ok  restart resets score (got 0, want 0)
+  ok  restart resets lives (got 3, want 3)
+  ok  restart resets level (got 1, want 1)
+  ok  restart resets per-level stars (got 0, want 0)
+  ok  restart resets clock
+  ok  exactly one Bloop after restart (got 1, want 1)
+  ok  spike count back to level 1 (got 5, want 5)
+  ok  score counted before losing (got 3, want 3)
+  ok  0 lives => LOSE (got 4, want 4)
+  ok  lives bottom out at 0 (got 0, want 0)
+  ok  best score kept the better run
+  ok  Enter from LOSE -> fresh run (got 1, want 1)
+  ok  score wiped on restart (got 0, want 0)
+  ok  lives wiped on restart (got 3, want 3)
+  ok  level progress wiped on restart (got 0, want 0)
+  ok  clock hitting 0 => LOSE (got 4, want 4)
+  ok  Q from LOSE -> START (got 0, want 0)
+  ok  no Bloop on the title screen (got 0, want 0)
+  ok  start from title works (got 1, want 1)
+  ok  title->start gives a clean run (got 0, want 0)
+  ok  paused mid-run (got 2, want 2)
+  ok  R from PAUSED -> fresh run (got 1, want 1)
+  ok  tree unpaused after restart
+  ok  restart from pause wipes score (got 0, want 0)
+  ok  restart from pause wipes level progress (got 0, want 0)
+[7] persistence: only settings + records are stored
+  ok  best score registered (got 25, want 25)
+  ok  best level registered (got 2, want 2)
+  ok  worse run does not lower the record (got 25, want 25)
+  ok  equal score, deeper level upgrades the record (got 3, want 3)
+  ok  better run raises the record (got 99, want 99)
+  ok  best score survives reload (got 99, want 99)
+  ok  best level tracks the deepest equal-score run (got 3, want 3)
+  ok  sound setting survives reload
+  ok  save file stores only records + setting (+ schema version) (got ["best_level", "best_score", "sound_enabled", "version"], want ["best_level", "best_score", "sound_enabled", "version"])
+ERROR: Parse JSON failed. Error at line 0: Expected 'true','false' or 'null', got 'not'.
+   at: parse_string (core/io/json.cpp:573)
+WARNING: SaveData: save file corrupted, ignoring it
+     at: push_warning (core/variant/variant_utility.cpp:1111)
+  ok  corrupt save falls back to defaults (got 0, want 0)
+  ok  corrupt save keeps default sound on
+  ok  absurd best_score clamped (got 100000, want 100000)
+  ok  negative best_level clamped (got 1, want 1)
+  ok  non-bool sound flag falls back to true
+========================================
+checks: 133   failures: 0
+ALL TESTS PASSED
+========================================
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2209)
+ERROR: Resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:492)
